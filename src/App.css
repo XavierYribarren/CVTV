@@ -1,0 +1,182 @@
+/* === Reset and global === */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: #000;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* === App container === */
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* === Zooming background image === */
+.background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  animation: zoomIn 2s ease-out forwards;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2) translateX(-40px) scaleX(1.012);
+    opacity: 1;
+  }
+}
+
+/* === Video container positioned inside TV === */
+.video-container {
+  position: absolute;
+  top: 9%;    /* Adjust to fit TV screen area */
+  left: 7.2%;
+  /* width: 75.2%; */
+  height: 85%;
+  aspect-ratio: 16 / 9;
+  border-radius: 2.9em;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(209, 219, 217, 0.116)  ;
+ /* border: rgb(255, 0, 0) solid 2px ; */
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  z-index: 2;
+  
+}
+
+.video-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("/Plastic_001_ROUGH.jpg") no-repeat center center;
+  background-size: cover;
+  /* border: red solid 2px; */
+  opacity: 0.15;              /* 🔥 control transparency here */
+  pointer-events: none;       /* so the video controls still work */
+  z-index: 3;                 /* above the video */
+  mix-blend-mode:screen;
+}
+
+.video-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit; 
+   border-radius: 2.5em;
+   /* border: rgb(255, 46, 46) solid 1px; */
+   width: 101%;
+  box-shadow: inset 0 0 30px 15px rgb(0, 0, 0);
+  pointer-events: none;  /* so clicks pass through */
+  z-index: 3;            /* ensures it's above the video */
+  mix-blend-mode: darken ;
+}
+.video-container.visible {
+  opacity: 1;
+  
+  
+}
+
+.video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+border-radius: 3em;
+
+}
+
+
+/* === Overlay === */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.85), #000 90%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 10;
+  animation: fadeIn 1s ease-out;
+}
+
+.overlay-content {
+  color: white;
+  animation: slideUp 1s ease-out;
+}
+
+.overlay-title {
+  font-size: 3rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.overlay-subtitle {
+  font-size: 1.2rem;
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
+
+.overlay-btn {
+  background: none;
+  border: 2px solid white;
+  color: white;
+  font-size: 1.2rem;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.overlay-btn:hover {
+  background: white;
+  color: black;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
