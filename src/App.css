@@ -1,27 +1,52 @@
-/* === Reset and global === */
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   background-color: #000;
   height: 100vh;
+  width: 100vw;
   overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+/* === Viewport wrapper === */
+.viewport {
+  /* position: relative; */
+  width: 100vw;
+  height: 100vh;
+  /* display: flex; */
+  /* justify-content: center; */
+  /* align-items: center; */
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+.viewport.mobile {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
 /* === App container === */
 .app {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 1920px;
+  height: 1080px;
+  top: 50%;
+  left: 50%;
   overflow: hidden;
+  transform-origin: center center;
 }
-
+.app.mobile {
+  position: relative;
+  top: 0;
+  left: 0;
+  transform-origin: top center;
+}
 /* === Zooming background image === */
 .background {
   position: absolute;
@@ -52,52 +77,49 @@ body {
 /* === Video container positioned inside TV === */
 .video-container {
   position: absolute;
-  top: 9%;    /* Adjust to fit TV screen area */
+  top: 13.2%;
   left: 7.2%;
-  /* width: 75.2%; */
-  height: 85%;
+  height: 76.1%;
+  width: 76.3%;
   aspect-ratio: 16 / 9;
   border-radius: 2.9em;
   overflow: hidden;
-  box-shadow: 0 0 30px rgba(209, 219, 217, 0.116)  ;
- /* border: rgb(255, 0, 0) solid 2px ; */
+  box-shadow: 0 0 30px rgba(209, 219, 217, 0.116);
   opacity: 0;
   transition: opacity 1s ease-in-out;
+  /* border: green solid 2px; */
   z-index: 2;
-  
 }
 
 .video-container::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: url("/Plastic_001_ROUGH.jpg") no-repeat center center;
+  border-radius: inherit;
+  background: url('/Plastic_001_ROUGH.jpg') no-repeat center center;
   background-size: cover;
-  /* border: red solid 2px; */
-  opacity: 0.15;              /* 🔥 control transparency here */
-  pointer-events: none;       /* so the video controls still work */
-  z-index: 3;                 /* above the video */
-  mix-blend-mode:screen;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: screen;
 }
 
 .video-container::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
-  border-radius: inherit; 
-   border-radius: 2.5em;
-   /* border: rgb(255, 46, 46) solid 1px; */
-   width: 101%;
-  box-shadow: inset 0 0 30px 15px rgb(0, 0, 0);
-  pointer-events: none;  /* so clicks pass through */
-  z-index: 3;            /* ensures it's above the video */
-  mix-blend-mode: darken ;
+  border-radius: 2.5em;
+  width: 101%;
+  box-shadow: inset 0 0 30px 15px rgb(41, 54, 54);
+  border: rgba(0, 0, 0, 0.733) solid 2px;
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: darken;
 }
+
 .video-container.visible {
   opacity: 1;
-  
-  
 }
 
 .video-player {
@@ -105,19 +127,17 @@ body {
   height: 100%;
   object-fit: cover;
   background: #000;
-border-radius: 3em;
-
+  border-radius: 3em;
 }
-
 
 /* === Overlay === */
 .overlay {
   position: fixed;
   top: 0;
-  left: 0;
+  left: -4.2%;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.85), #000 90%);
+  /* background: radial-gradient(circle at center, rgba(0, 0, 0, 0.85), #000 90%); */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -128,7 +148,7 @@ border-radius: 3em;
 }
 
 .overlay-content {
-  color: white;
+  color: rgb(68, 68, 68);
   animation: slideUp 1s ease-out;
 }
 
@@ -146,17 +166,17 @@ border-radius: 3em;
 
 .overlay-btn {
   background: none;
-  border: 2px solid white;
-  color: white;
-  font-size: 1.2rem;
-  padding: 0.75rem 2rem;
+  border: 2px solid rgb(77, 77, 77);
+  color: rgb(32, 32, 32);
+  font-size: 3.2rem;
+  padding: 1.75rem 4rem;
   border-radius: 50px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .overlay-btn:hover {
-  background: white;
+  background: rgb(161, 203, 206);
   color: black;
 }
 
@@ -179,4 +199,293 @@ border-radius: 3em;
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Standard fullscreen selector */
+:fullscreen .video-player {
+  border-radius: 0 !important;
+}
+
+/* Vendor prefixes for compatibility */
+:-webkit-full-screen .video-player {
+  border-radius: 0 !important;
+}
+
+:-moz-full-screen .video-player {
+  border-radius: 0 !important;
+}
+
+:-ms-fullscreen .video-player {
+  border-radius: 0 !important;
+}
+@media (max-width: 768px) {
+  /* Soften animation for low-power devices */
+  .background-image {
+    animation: zoomInMobile 1.2s ease-out forwards;
+  }
+  @keyframes zoomInMobile {
+    from {
+      transform: scale(1);
+      opacity: 0.95;
+    }
+    to {
+      transform: scale(2) translateX(-40px) scaleX(1.012);
+    }
+  }
+
+  /* Slightly smaller radius/shadows to avoid cramped look */
+  .video-container {
+    border-radius: 3em;
+    box-shadow: 0 0 14px rgba(0, 0, 0, 0.5);
+  }
+
+  .overlay-title {
+    font-size: 2rem;
+  }
+  .overlay-subtitle {
+    font-size: 1rem;
+  }
+  .overlay-btn {
+    font-size: 1rem;
+    padding: 0.6rem 1.4rem;
+  }
+  :fullscreen .video-player { 
+  object-fit: contain !important;   /* show full frame, black bars if needed */
+}
+
+:-webkit-full-screen .video-player { 
+  object-fit: contain !important;   /* Safari/WebKit */
+}
+
+
+
+}
+
+/* Fullscreen: square corners */
+:fullscreen .video-player,
+:-webkit-full-screen .video-player,
+:-moz-full-screen .video-player,
+:-ms-fullscreen .video-player {
+  border-radius: 0 !important;
+}
+
+/* your existing background/video styles can stay as-is */
+
+/* rotate overlay shown only in portrait */
+.rotate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.98)
+  );
+}
+
+.rotate-card {
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+}
+.rotate-card p {
+  margin: 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+  letter-spacing: 0.3px;
+}
+
+/* simple phone icon using CSS */
+.phone-icon {
+  width: 36px;
+  height: 64px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  position: relative;
+}
+.phone-icon::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* (Optional) hide rotate overlay on landscape via media query too */
+@media (orientation: landscape) {
+  .rotate-overlay {
+    display: none;
+  }
+}
+
+/* fullscreen: square corners */
+:fullscreen .video-player,
+:-webkit-full-screen .video-player,
+:-moz-full-screen .video-player,
+:-ms-fullscreen .video-player {
+  border-radius: 0 !important;
+}
+
+
+/* Timed links */
+.links-overlay {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  gap: 16px;
+  animation: linksFade .6s ease-out;
+  display: flex;
+  flex-direction: column;
+  height: 50%;
+  justify-content: space-around;
+}
+
+/* Desktop layout: bottom-right, horizontal pills */
+.links-overlay.desktop {
+  right: 18%;
+  bottom: 30%;
+  /* flex-direction: row; */
+}
+
+/* Mobile layout: bottom-center, stacked with bigger tap targets */
+.links-overlay.mobile {
+  right: 17%;
+  bottom: 30%;
+  transform: translateX(-50%);
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pill {
+  text-decoration: none;
+  color: #fff;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 12px 18px;          /* sized for your 1920x1080 canvas; will scale */
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+  font-size: 20px;
+  line-height: 1;
+  min-height: 44px;            /* touch-friendly */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.pill.linkedin { /* optional accent */
+  border-color: rgba(10,102,194,0.5);
+  background-color: rgba(10,102,194,0.5);
+ 
+
+}
+.pill.website {
+  border-color: rgba(255,255,255,0.25);
+  background-color:  rgba(255,255,255,0.25);
+
+}
+
+.pill.website:not(.mobile), .pill.linkedin:not(.mobile){
+      width: 8em;
+  height: 5em;
+  padding: 2.5em 
+}
+
+.pill.linkedin.mobile, .pill.website.mobile{
+  width: 2.5em;
+  height: 2em;
+}
+
+@keyframes linksFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* 1) Declare a typed custom property for the phase (angle) */
+@property --phase {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* 2) Base pill styles (yours can stay) */
+.pill {
+  --glow-color: rgba(255,255,255,0.9); /* default; override per pill */
+  --base: 6px;   /* minimum glow radius */
+  --amp: 18px;   /* amplitude of glow */
+  --blur: 22px;  /* blur amount for softness */
+
+  position: relative;
+  isolation: isolate;
+  will-change: box-shadow, filter;
+  /* The magic: radius = base + amp * (sin(phase)+1)/2  */
+  box-shadow:
+    0 0 calc(var(--base) + var(--amp) * ((sin(var(--phase)) + 1) / 2))
+    color-mix(in oklab, var(--glow-color) 80%, transparent);
+}
+
+/* 3) Animate the phase linearly to get a perfect sine bounce */
+.pill.sine-glow {
+  animation: glowPhase 2.6s linear infinite; /* adjust duration for speed */
+}
+
+@keyframes glowPhase {
+  to { --phase: 360deg; }
+}
+
+/* Optional: add a soft outer bloom via ::after that follows the same sine */
+.pill.sine-glow::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(var(--blur));
+  background: radial-gradient(
+    60% 80% at 50% 50%,
+    color-mix(in oklab, var(--glow-color) 70%, transparent),
+    transparent 70%
+  );
+  opacity: calc(0.35 + 0.35 * ((sin(var(--phase)) + 1) / 2)); /* 0.35–0.7 */
+  z-index: -1;
+}
+
+/* Per-pill color accents */
+.pill.linkedin  { --glow-color: rgb(94, 223, 255); }
+.pill.website   { --glow-color: rgba(255,255,255,0.92); }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .pill.sine-glow { animation: none; }
+  .pill::after    { opacity: 0.45; }
+}
+
+/* --- Fallback (if a browser lacks CSS trig / @property) --- */
+/* Add class `.no-trig` to <html> with JS feature-detect if you want. */
+.pill.no-trig.sine-glow {
+  animation: glowFallback 2.6s ease-in-out infinite;
+}
+@keyframes glowFallback {
+  0%, 100% { box-shadow: 0 0 calc(var(--base) + var(--amp) * 0.2) var(--glow-color); }
+  50%      { box-shadow: 0 0 calc(var(--base) + var(--amp) * 1.0) var(--glow-color); }
 }
