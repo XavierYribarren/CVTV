@@ -4,7 +4,7 @@ import "./App.css";
 function App() {
   const videoRef = useRef(null);
   const [overlayVisible, setOverlayVisible] = useState(true);
-
+  const [scale, setScale] = useState(1);
   const handlePlay = () => {
     const video = videoRef.current;
     if (video.paused) {
@@ -14,7 +14,18 @@ function App() {
       video.pause();
     }
   };
+ useEffect(() => {
+    const calculateScale = () => {
+      const scaleX = window.innerWidth / 1920;
+      const scaleY = window.innerHeight / 1080;
+      const newScale = Math.max(scaleX, scaleY);
+      setScale(newScale);
+    };
 
+    calculateScale();
+    window.addEventListener('resize', calculateScale);
+    return () => window.removeEventListener('resize', calculateScale);
+  }, []);
   // Pause the video when the tab loses focus
   useEffect(() => {
     const handleVisibilityChange = () => {
@@ -32,7 +43,9 @@ function App() {
   }, [overlayVisible]);
 
   return (
-    <div className="app">
+        <div className="viewport">
+      <div className="app" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+        {/* <div className="scene"> */}
       {/* === Background Image that Zooms In === */}
       <div className="background">
         <img src="/tv_render.png" alt="3D TV render" className="background-image" />
@@ -63,8 +76,9 @@ function App() {
             </button>
           </div>
         </div>
-      )}
-    </div>
+      )}</div>
+     </div>
+    
   );
 }
 
